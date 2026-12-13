@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="theme-color" content="#0a0b0d">
+<title>NILE WEAR — جرب التيشيرت عليك</title>
+<style>
+  :root{
+    --bg:#0a0b0d; --surface:#14161b; --surface2:#1b1e24; --line:#262a32;
+    --ink:#f4f1ea; --dim:#8e8a82; --sand:#c9a96a; --sand-ink:#221a0c;
+    --ok:#35a47b; --warn:#c9a96a; --bad:#c4624a;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,"Noto Kufi Arabic",Arial,sans-serif;
+    -webkit-font-smoothing:antialiased}
+  body{display:flex;flex-direction:column;min-height:100dvh}
+
+  header{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:16px 18px 12px}
+  .brand{font-weight:800;letter-spacing:.26em;font-size:13px;color:var(--ink)}
+  .brand span{color:var(--sand)}
+  .tag{font-size:11.5px;color:var(--dim);letter-spacing:.02em}
+
+  main{flex:1;display:flex;flex-direction:column;padding:0 14px 6px;gap:12px;min-height:0}
+
+  .stage{position:relative;flex:1;min-height:0;aspect-ratio:3/4;border-radius:22px;overflow:hidden;
+    background:#000;border:1px solid var(--line);box-shadow:0 18px 40px -24px rgba(0,0,0,.9)}
+  video,#shot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  video{transform:scaleX(-1)}
+  #shot{display:none}
+  #demo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.9}
+  .demoTag{position:absolute;top:12px;inset-inline-start:12px;font-size:10.5px;color:#e9e4d8;
+    background:rgba(10,11,13,.62);border:1px solid rgba(244,241,234,.16);padding:5px 9px;border-radius:999px;
+    backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+  .hint{position:absolute;inset:auto 0 0 0;padding:14px 14px 13px;font-size:12px;line-height:1.6;color:#d8d3c8;
+    background:linear-gradient(to top,rgba(0,0,0,.82),rgba(0,0,0,.45) 55%,rgba(0,0,0,0))}
+  #count{position:absolute;inset:0;display:none;align-items:center;justify-content:center;font-size:104px;
+    font-weight:800;color:#fff;text-shadow:0 6px 30px rgba(0,0,0,.65)}
+
+  /* waiting state drawn over the stage while the server works */
+  .work{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+    background:rgba(8,9,11,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);z-index:3}
+  .work[data-on="1"]{display:flex}
+  .work .ring{width:46px;height:46px;border-radius:50%;border:2.5px solid rgba(244,241,234,.18);
+    border-top-color:var(--sand);animation:spin 900ms linear infinite}
+  .work .wtxt{font-size:13.5px;color:#e8e3d8;letter-spacing:.01em}
+  .work .wsub{font-size:11.5px;color:#9d988d}
+  .work .bar{width:58%;height:3px;border-radius:3px;background:rgba(244,241,234,.14);overflow:hidden}
+  .work .bar i{display:block;height:100%;width:40%;background:var(--sand);border-radius:3px;
+    animation:sweep 1.25s ease-in-out infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @keyframes sweep{0%{transform:translateX(-120%)}100%{transform:translateX(320%)}}
+
+  /* failure is a designed state, not a stray sentence */
+  .fail{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;
+    gap:13px;padding:26px;text-align:center;background:rgba(10,11,13,.9);z-index:4}
+  .fail[data-on="1"]{display:flex}
+  .fail .fico{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--bad);color:var(--bad);
+    display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:800}
+  .fail .ftxt{font-size:13.5px;line-height:1.7;color:#ded9cf;max-width:270px}
+  .fail button{min-height:44px;padding:0 18px;font-size:14px}
+
+  .strip{display:flex;gap:9px;overflow-x:auto;padding:2px 6px 6px;scrollbar-width:none;
+    scroll-snap-type:x mandatory;scroll-padding-inline:6px;
+    -webkit-mask-image:linear-gradient(to left,transparent 0,#000 18px,#000 calc(100% - 18px),transparent 100%);
+    mask-image:linear-gradient(to left,transparent 0,#000 18px,#000 calc(100% - 18px),transparent 100%)}
+  .stripLabel{font-size:11px;color:#7d786f;padding:0 3px;margin-top:-2px}
+  .strip::-webkit-scrollbar{display:none}
+  .garment{flex:0 0 auto;width:74px;scroll-snap-align:start;border:0;background:transparent;padding:0;display:flex;
+    flex-direction:column;align-items:center;gap:5px;cursor:pointer}
+  .garment img{width:74px;height:82px;object-fit:contain;background:#fff;border-radius:14px;padding:5px;
+    border:2px solid transparent;transition:border-color .15s ease,transform .15s ease}
+  .garment[aria-pressed="true"] img{border-color:var(--sand);transform:translateY(-2px)}
+  .garment .gname{font-size:10px;color:var(--dim);max-width:74px;overflow:hidden;text-overflow:ellipsis;
+    white-space:nowrap;font-family:inherit}
+  .garment[aria-pressed="true"] .gname{color:var(--ink)}
+
+  .status{font-size:12.5px;color:var(--dim);text-align:center;min-height:17px;line-height:1.5}
+  .status:empty{min-height:0}
+
+  #health{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;color:var(--dim);
+    align-self:center;padding:6px 11px;border-radius:999px;background:var(--surface);border:1px solid var(--line)}
+  #health::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--dim)}
+  #health[data-state="ok"]::before{background:var(--ok)}
+  #health[data-state="waking"]::before{background:var(--warn);animation:pulse 1.2s ease-in-out infinite}
+  #health[data-state="backup"]::before{background:var(--warn)}
+  #health[data-state="down"]::before{background:var(--bad)}
+  @keyframes pulse{50%{opacity:.25}}
+
+  .actions{display:flex;gap:9px;padding:0 0 2px}
+  button{font:inherit;border:0;cursor:pointer}
+  .primary{flex:1;min-height:54px;border-radius:16px;font-weight:800;font-size:16.5px;letter-spacing:.01em;
+    background:linear-gradient(180deg,#d5b578,#c19b58);color:var(--sand-ink);
+    box-shadow:0 10px 24px -14px rgba(201,169,106,.9)}
+  .primary:disabled{opacity:.5;box-shadow:none}
+  .ghost{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:16px;
+    min-height:54px;padding:0 15px;font-size:14px;font-weight:600}
+  .ghost:active{background:var(--surface2)}
+  .row2{display:flex;gap:9px}
+  .row2 .ghost{flex:1}
+
+  .fineprint{font-size:10.5px;color:#6f6b64;line-height:1.65;padding:2px 3px 6px;text-align:center}
+  input[type=file]{display:none !important}
+
+  .result{position:fixed;inset:0;background:var(--bg);display:none;flex-direction:column;gap:11px;
+    padding:14px 14px calc(14px + env(safe-area-inset-bottom));z-index:20}
+  .result .rtop{display:flex;align-items:center;justify-content:space-between;padding:2px 2px 0}
+  .result .rtop .brand{font-size:12px}
+  .result img{width:100%;flex:1;min-height:0;object-fit:contain;border-radius:20px;background:var(--surface);
+    border:1px solid var(--line);display:block}
+
+  #ask{position:fixed;inset:0;background:rgba(6,8,12,.94);display:none;align-items:center;justify-content:center;
+    padding:22px;z-index:30}
+  #ask .card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:20px;max-width:420px}
+  #askText{font-size:14.5px;line-height:1.75;margin-bottom:16px;color:#e8e3d8}
+  #ask .actions{gap:9px}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">NILE<span>·</span>WEAR</div>
+  <div class="tag">جرب التيشيرت عليك</div>
+</header>
+<main>
+  <div class="stage">
+    <video id="cam" autoplay playsinline muted></video>
+    <img id="demo" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=780&q=80" alt="مثال للنتيجة">
+    <div class="demoTag" id="demoTag">مثال للنتيجة — صورتك هتظهر هنا</div>
+    <img id="shot" alt="">
+    <div class="hint" id="hint">ابعد خطوتين، نزّل إيديك، واقف في نور كويس. اضغط الزرار وعد ٣.</div>
+    <div id="count"></div>
+    <div class="fail" id="fail" data-on="0">
+      <div class="fico">!</div>
+      <div class="ftxt" id="failTxt">مفيش خدمة ردّت دلوقتي. صورتك لسه عندك، جرّب تاني.</div>
+      <button class="ghost" id="failAgain">جرب تاني</button>
+    </div>
+    <div class="work" id="work" data-on="0">
+      <div class="ring"></div>
+      <div class="wtxt" id="wtxt">بنجهز الصورة…</div>
+      <div class="bar"><i></i></div>
+      <div class="wsub">أول صورة بتاخد وقت أطول، اللي بعدها أسرع</div>
+    </div>
+  </div>
+  <div class="stripLabel">اختار القطعة</div>
+  <div class="strip" id="strip"></div>
+  <div class="status" id="status"></div>
+  <div id="health" data-state="unknown">بنتأكد إن الخدمة شغالة…</div>
+  <div class="actions">
+    <button class="primary" id="go">جرب التيشيرت ده</button>
+  </div>
+  <div class="row2">
+    <button class="ghost" id="pick">من صورة</button>
+    <button class="ghost" id="flip">الكاميرا</button>
+    <input type="file" id="file" accept="image/*">
+  </div>
+  <div class="fineprint" id="privacy">صورتك بتتبعت لخدمة تركيب خارجية (FASHN) عشان تطلع صورة التيشيرت عليك، ومش بنخزنها عندنا.</div>
+  <div class="fineprint">الصورة اللي بتطلع معمولة بموديل ذكاء اصطناعي، فممكن تختلف شوية عن الواقع. إضاءة أحسن = نتيجة أحسن.</div>
+</main>
+<div class="result" id="result">
+  <div class="rtop"><div class="brand">NILE<span>·</span>WEAR</div><div class="tag">النتيجة</div></div>
+  <img id="resultImg" alt="النتيجة">
+  <div class="fineprint" id="madeby"></div>
+  <div class="actions">
+    <button class="primary" id="again">جرب تاني</button>
+    <button class="ghost" id="save">احفظ الصورة</button>
+  </div>
+</div>
+<div id="ask">
+  <div class="card">
+    <div id="askText"></div>
+    <div class="actions">
+      <button class="primary" id="askYes"></button>
+      <button class="ghost" id="askNo">إلغاء</button>
+    </div>
+  </div>
+</div>
+<script src="./tryon.js"></script>
+</body>
+</html>
